@@ -1,0 +1,16 @@
+# UVEC ERP — forward every request into the public/ front controller.
+#
+# Portable on purpose: it names no domain and no folder. It forwards whatever
+# directory it sits in into that directory's public/ sub-folder, so the app runs
+# unchanged at a domain root, in a sub-folder, or on any host — nothing here to
+# edit when it moves. (The old "/uvecerp/public/" was a fact about one laptop.)
+#
+# The secure production layout does not use this file at all: there, public/ is
+# itself the web root and the code sits above it. See docs/DEPLOYMENT_CPANEL.md.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Already inside public/ — leave it alone (this is what stops a rewrite loop).
+    RewriteCond %{REQUEST_URI} !/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
